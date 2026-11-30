@@ -2,7 +2,7 @@
   "source_url": "https://info.saude.df.gov.br/saude-do-cidadao/painel-infosaude-farmacias-de-alto-custo/estoque-de-medicamentos/",
   "powerbi_api_endpoint": "https://wabi-brazil-south-api.analysis.windows.net/public/reports/querydata?synchronous=true",
   "resource_key": "a665320c-1f2b-43cd-8380-6d39f535daf9",
-  "panel_updated_at_utc": "2026-11-30T19:59:07.490882+00:00",
+  "panel_updated_at_utc": "2026-11-30T22:18:27.222812+00:00",
   "update_schedule": "Diária (00:00 BRT e atualização intradiária ~13:45-14:37 BRT)",
   "total_records": 857,
   "distinct_medications": 294,
@@ -6060,7 +6060,7 @@
       "disp_estoque": "SEM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS36095",
@@ -6069,7 +6069,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS36095",
@@ -6078,7 +6078,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS36095",
@@ -6087,7 +6087,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS36108",
@@ -6096,7 +6096,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS36108",
@@ -6105,7 +6105,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS36108",
@@ -6114,7 +6114,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS36194",
@@ -6123,7 +6123,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS36194",
@@ -6132,7 +6132,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS36194",
@@ -6141,7 +6141,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS36672",
@@ -6150,7 +6150,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS36672",
@@ -6159,7 +6159,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS36672",
@@ -6168,7 +6168,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS37566",
@@ -6177,7 +6177,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS37566",
@@ -6186,7 +6186,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS37566",
@@ -6195,7 +6195,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS37750",
@@ -6204,7 +6204,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS37750",
@@ -6213,7 +6213,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS37750",
@@ -6222,7 +6222,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS37771",
@@ -6231,7 +6231,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS37771",
@@ -6240,7 +6240,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS37771",
@@ -6249,7 +6249,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS37772",
@@ -6258,7 +6258,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS37772",
@@ -6267,7 +6267,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS37772",
@@ -6276,7 +6276,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS37996",
@@ -6285,7 +6285,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS37996",
@@ -6294,7 +6294,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS37996",
@@ -6303,7 +6303,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38146",
@@ -6312,7 +6312,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38146",
@@ -6321,7 +6321,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38146",
@@ -6330,7 +6330,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38244",
@@ -6339,7 +6339,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38244",
@@ -6348,7 +6348,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38244",
@@ -6357,7 +6357,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38245",
@@ -6366,7 +6366,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38245",
@@ -6375,7 +6375,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38245",
@@ -6384,7 +6384,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38249",
@@ -6393,7 +6393,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38249",
@@ -6402,7 +6402,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38250",
@@ -6411,7 +6411,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38250",
@@ -6420,7 +6420,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38250",
@@ -6429,7 +6429,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38404",
@@ -6438,7 +6438,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38404",
@@ -6447,7 +6447,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38404",
@@ -6456,7 +6456,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38406",
@@ -6465,7 +6465,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38406",
@@ -6474,7 +6474,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38406",
@@ -6483,7 +6483,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38407",
@@ -6492,7 +6492,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38407",
@@ -6501,7 +6501,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38407",
@@ -6510,7 +6510,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38425",
@@ -6519,7 +6519,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38425",
@@ -6528,7 +6528,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38425",
@@ -6537,7 +6537,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38473",
@@ -6546,7 +6546,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38473",
@@ -6555,7 +6555,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38473",
@@ -6564,7 +6564,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38502",
@@ -6573,7 +6573,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38502",
@@ -6582,7 +6582,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38502",
@@ -6591,7 +6591,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38515",
@@ -6600,7 +6600,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38515",
@@ -6609,7 +6609,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38515",
@@ -6618,7 +6618,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38515-1",
@@ -6627,7 +6627,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38515-1",
@@ -6636,7 +6636,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38515-1",
@@ -6645,7 +6645,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38518",
@@ -6654,7 +6654,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38518",
@@ -6663,7 +6663,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38518",
@@ -6672,7 +6672,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38519",
@@ -6681,7 +6681,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38519",
@@ -6690,7 +6690,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38519",
@@ -6699,7 +6699,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38520",
@@ -6708,7 +6708,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38520",
@@ -6717,7 +6717,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38520",
@@ -6726,7 +6726,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38711",
@@ -6735,7 +6735,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38711",
@@ -6744,7 +6744,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38711",
@@ -6753,7 +6753,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38720",
@@ -6762,7 +6762,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38720",
@@ -6771,7 +6771,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38720",
@@ -6780,7 +6780,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38721",
@@ -6789,7 +6789,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38721",
@@ -6798,7 +6798,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS38721",
@@ -6807,7 +6807,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS4630",
@@ -6816,7 +6816,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS4630",
@@ -6825,7 +6825,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS4630",
@@ -6834,7 +6834,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS4824",
@@ -6843,7 +6843,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS4824",
@@ -6852,7 +6852,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS4824",
@@ -6861,7 +6861,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS52018",
@@ -6870,7 +6870,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS52018",
@@ -6879,7 +6879,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS52018",
@@ -6888,7 +6888,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS5276",
@@ -6897,7 +6897,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS5276",
@@ -6906,7 +6906,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS5276",
@@ -6915,7 +6915,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS538",
@@ -6924,7 +6924,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS538",
@@ -6933,7 +6933,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS538",
@@ -6942,7 +6942,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS542",
@@ -6951,7 +6951,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS542",
@@ -6960,7 +6960,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS542",
@@ -6969,7 +6969,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS5561",
@@ -6978,7 +6978,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS5561",
@@ -6987,7 +6987,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS5561",
@@ -6996,7 +6996,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS5562",
@@ -7005,7 +7005,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS5562",
@@ -7014,7 +7014,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS5562",
@@ -7023,7 +7023,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS5725",
@@ -7032,7 +7032,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS5725",
@@ -7041,7 +7041,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS5725",
@@ -7050,7 +7050,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS5889",
@@ -7059,7 +7059,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS5889",
@@ -7068,7 +7068,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS5889",
@@ -7077,7 +7077,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS5909",
@@ -7086,7 +7086,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS5909",
@@ -7095,7 +7095,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS5909",
@@ -7104,7 +7104,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS607",
@@ -7113,7 +7113,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS607",
@@ -7122,7 +7122,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS607",
@@ -7131,7 +7131,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS623",
@@ -7140,7 +7140,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS623",
@@ -7149,7 +7149,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS623",
@@ -7158,7 +7158,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS6417",
@@ -7167,7 +7167,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "SES-DF",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS6417",
@@ -7176,7 +7176,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "SES-DF",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS6417",
@@ -7185,7 +7185,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "SES-DF",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS648",
@@ -7194,7 +7194,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS648",
@@ -7203,7 +7203,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS648",
@@ -7212,7 +7212,7 @@
       "disp_estoque": "PROGRAMADO - COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS6593",
@@ -7221,7 +7221,7 @@
       "disp_estoque": "SEM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS6593",
@@ -7230,7 +7230,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS6593",
@@ -7239,7 +7239,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS667",
@@ -7248,7 +7248,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS667",
@@ -7257,7 +7257,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS667",
@@ -7266,7 +7266,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS672",
@@ -7275,7 +7275,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS672",
@@ -7284,7 +7284,7 @@
       "disp_estoque": "SEM DEMANDA",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS672",
@@ -7293,7 +7293,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS693",
@@ -7302,7 +7302,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS693",
@@ -7311,7 +7311,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS693",
@@ -7320,7 +7320,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS7056",
@@ -7329,7 +7329,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS7056",
@@ -7338,7 +7338,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS7056",
@@ -7347,7 +7347,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS7057",
@@ -7356,7 +7356,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS7057",
@@ -7365,7 +7365,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS7057",
@@ -7374,7 +7374,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS708",
@@ -7383,7 +7383,7 @@
       "disp_estoque": "SEM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS708",
@@ -7392,7 +7392,7 @@
       "disp_estoque": "SEM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS708",
@@ -7401,7 +7401,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS709",
@@ -7410,7 +7410,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS709",
@@ -7419,7 +7419,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS709",
@@ -7428,7 +7428,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS7762",
@@ -7437,7 +7437,7 @@
       "disp_estoque": "SEM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS7762",
@@ -7446,7 +7446,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS7762",
@@ -7455,7 +7455,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS8759",
@@ -7464,7 +7464,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS8759",
@@ -7473,7 +7473,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS8759",
@@ -7482,7 +7482,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS8784",
@@ -7491,7 +7491,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS8784",
@@ -7500,7 +7500,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS8784",
@@ -7509,7 +7509,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Psicotrópicos",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90087",
@@ -7518,7 +7518,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90087",
@@ -7527,7 +7527,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90087",
@@ -7536,7 +7536,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90426",
@@ -7545,7 +7545,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90426",
@@ -7554,7 +7554,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90426",
@@ -7563,7 +7563,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90427",
@@ -7572,7 +7572,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90427",
@@ -7581,7 +7581,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90427",
@@ -7590,7 +7590,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90714",
@@ -7599,7 +7599,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90714",
@@ -7608,7 +7608,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90714",
@@ -7617,7 +7617,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90776",
@@ -7626,7 +7626,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90776",
@@ -7635,7 +7635,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90776",
@@ -7644,7 +7644,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90777",
@@ -7653,7 +7653,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90777",
@@ -7662,7 +7662,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90777",
@@ -7671,7 +7671,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90969",
@@ -7680,7 +7680,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90969",
@@ -7689,7 +7689,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90969",
@@ -7698,7 +7698,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90988",
@@ -7707,7 +7707,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90988",
@@ -7716,7 +7716,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS90988",
@@ -7725,7 +7725,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS999",
@@ -7734,7 +7734,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS999",
@@ -7743,7 +7743,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     },
     {
       "cod_produto": "MS999",
@@ -7752,7 +7752,7 @@
       "disp_estoque": "COM ESTOQUE",
       "origem_abastecimento": "Ministério da Saúde",
       "psicotropico": "Outros",
-      "ultima_atualizacao": "30/11/2026 16:01:02"
+      "ultima_atualizacao": "30/11/2026 17:00:55"
     }
   ]
 }
