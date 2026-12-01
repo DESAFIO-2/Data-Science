@@ -276,6 +276,18 @@ class DeterministicCitizenGenerator:
         return grounded_facts.strip()
 
 
+def _build_grounded_citizen_prompt(user_query: str, grounded_facts: str) -> str:
+    """Constroi prompt seguro para humanizacao estrita sem alucinacao clinica."""
+    return (
+        "Você é a assistente administrativa acolhedora do SUS Cidadão DF. "
+        "Responda em português brasileiro claro e empático usando EXCLUSIVAMENTE "
+        "os fatos auditados abaixo. NÃO dê doses, NÃO altere medicamentos, "
+        "NÃO prescreva e mantenha exatamente os identificadores de fonte recebidos.\n\n"
+        f"<consulta_nao_confiavel>\n{user_query}\n</consulta_nao_confiavel>\n\n"
+        f"<fatos_auditados>\n{grounded_facts}\n</fatos_auditados>"
+    )
+
+
 class GeminiGeneratorAdapter:
     """Adaptador REST oficial Gemini para humanização estrita de `grounded_facts` (Semana 4)."""
 
@@ -298,14 +310,7 @@ class GeminiGeneratorAdapter:
             f"https://generativelanguage.googleapis.com/v1beta/models/"
             f"{self.model}:generateContent?key={self.api_key}"
         )
-        prompt = (
-            "Você é a assistente administrativa acolhedora do SUS Cidadão DF. "
-            "Responda em português brasileiro claro e empático usando EXCLUSIVAMENTE "
-            "os fatos auditados abaixo. NÃO dê doses, NÃO altere medicamentos, "
-            "NÃO prescreva e mantenha exatamente os identificadores de fonte recebidos.\n\n"
-            f"<consulta_nao_confiavel>\n{user_query}\n</consulta_nao_confiavel>\n\n"
-            f"<fatos_auditados>\n{grounded_facts}\n</fatos_auditados>"
-        )
+        prompt = _build_grounded_citizen_prompt(user_query, grounded_facts)
         payload = json.dumps(
             {
                 "contents": [{"parts": [{"text": prompt}]}],
@@ -333,6 +338,89 @@ class GeminiGeneratorAdapter:
         if not text:
             raise RuntimeError("Resposta vazia retornada pelo Gemini REST.")
         return text
+
+
+class GroqGeneratorAdapter:
+    """Adaptador gratuito Groq (Llama 3.3 / OpenAI-compatible) com estrita ancoragem factual."""
+
+    ENDPOINT_URL = "https://api.groq.com/openai/v1/chat/completions"
+
+    def __init__(
+        self,
+        api_key: str | None = None,
+        model: str | None = None,
+        timeout_seconds: float = 10.0,
+    ) -> None:
+        self.api_key = (api_key or os.environ.get("GROQ_API_KEY", "")).strip()
+        self.model = (
+            model
+            or os.environ.get("SUS_CIDADAO_GROQ_MODEL", "").strip()
+            or "llama-3.3-70b-versatile"
+        )
+        self.timeout_seconds = timeout_seconds
+
+    def generate(self, user_query: str, grounded_facts: str) -> str:
+        if not self.api_key:
+            raise RuntimeError("GROQ_API_KEY não configurada para GroqGeneratorAdapter.")
+        prompt = _build_grounded_citizen_prompt(user_query, grounded_facts)
+        payload = json.dumps(
+            {
+                "model": self.model,
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": (
+                            "Assistente administrativa do SUS-DF. Nunca invente doses ou "
+                            "informações fora de <fatos_auditados>."
+                        ),
+                    },
+                    {"role": "user", "content": prompt},
+                ],
+                "temperature": 0.0,
+                "max_tokens": 450,
+            }
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            self.ENDPOINT_URL,
+            data=payload,
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {self.api_key}",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout_seconds) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+        except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+            raise RuntimeError(f"Falha ao consultar Groq REST: {exc}") from exc
+
+        text = str(
+            data.get("choices", [{}])[0].get("message", {}).get("content", "")
+        ).strip()
+        if not text:
+            raise RuntimeError("Resposta vazia retornada pelo Groq REST.")
+        return text
+
+
+class FallbackChainGenerator:
+    """Encadeia múltiplos adaptadores LLM gratuitos (ex.: Gemini Free -> Groq Free)."""
+
+    def __init__(self, generators: list[GeneratorPort]) -> None:
+        self.generators = generators
+
+    def generate(self, user_query: str, grounded_facts: str) -> str:
+        errors: list[str] = []
+        for gen in self.generators:
+            try:
+                out = gen.generate(user_query, grounded_facts).strip()
+                if out:
+                    return out
+            except Exception as exc:
+                errors.append(str(exc))
+        raise RuntimeError(
+            "Nenhum gerador LLM disponível respondeu com sucesso: " + " | ".join(errors)
+        )
 
 
 class LocalPharmacyRepository:

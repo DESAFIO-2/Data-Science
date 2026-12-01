@@ -4,15 +4,21 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
+from typing import Any
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
 from sus_cidadao_ds.agents.langgraph_orchestrator import LangGraphMultiAgentOrchestrator
 from sus_cidadao_ds.agents.orchestrator import MultiAgentOrchestrator
 from sus_cidadao_ds.agents.ports import (
+    FallbackChainGenerator,
+    GeneratorPort,
+    GroqGeneratorAdapter,
     LocalCEAFStockRepository,
     LocalPharmacyRepository,
     ServiceContainer,
@@ -486,7 +492,7 @@ class TestSDDSpecifications(unittest.TestCase):
         self.assertEqual(abst_resp.primary_route, "ABSTENCAO_FORA_ELENCO")
 
     def test_spec10_voice_mode_and_fastapi_api(self) -> None:
-        """SPEC-10: spoken_guidance, API FastAPI (/health, /v1/chat, /v1/voice-turn, /voice-demo)."""
+        """SPEC-10: spoken_guidance, API FastAPI (/health, /v1/voice/providers, /v1/chat, /v1/voice-turn)."""
         with tempfile.TemporaryDirectory() as tmpdir:
             session_db = Path(tmpdir) / "voice_sessions.db"
             orch = LangGraphMultiAgentOrchestrator(
@@ -509,7 +515,16 @@ class TestSDDSpecifications(unittest.TestCase):
             self.assertEqual(health_json["status"], "ok")
             self.assertIn("Node_Triagem_Seguranca", health_json["architecture_nodes"])
             self.assertIn("pt-BR-FranciscaNeural", health_json["tts_voices_available"])
+            self.assertIn("elevenlabs:EXAVITQu4vr4xnSDxMaL", health_json["tts_voices_available"])
             self.assertIn("gemini_configured", health_json)
+            self.assertIn("elevenlabs_configured", health_json)
+            self.assertIn("groq_configured", health_json)
+
+            providers_res = client.get("/v1/voice/providers")
+            self.assertEqual(providers_res.status_code, 200)
+            providers_json = providers_res.json()
+            self.assertTrue(providers_json["chat_providers"]["local_rag_4_agents"])
+            self.assertTrue(any(v["provider"] == "elevenlabs" for v in providers_json["voice_catalog"]))
 
             tts_res = client.post(
                 "/v1/tts",
@@ -519,12 +534,104 @@ class TestSDDSpecifications(unittest.TestCase):
             tts_data = tts_res.json()
             self.assertIn(
                 tts_data["tts_provider"],
-                {"browser_speech_synthesis", "macos_say", "edge_tts"},
+                {"browser_speech_synthesis", "macos_say", "edge_tts", "elevenlabs"},
             )
 
-            ui_res = client.get("/voice-demo")
-            self.assertEqual(ui_res.status_code, 200)
-            self.assertIn("Falar no Microfone", ui_res.text)
+            root_res = client.get("/")
+            self.assertEqual(root_res.status_code, 200)
+            self.assertEqual(root_res.json()["prototype_app_url"], "http://localhost:8081")
+            legacy_res = client.get("/voice-demo")
+            self.assertEqual(legacy_res.status_code, 404)
+
+            # ElevenLabs TTS + fallback STT para Groq Whisper Free (simulado sem rede externa)
+            class _FakeHTTPResponse:
+                def __init__(
+                    self,
+                    *,
+                    content: bytes = b"",
+                    json_data: dict[str, Any] | None = None,
+                    status_error: Exception | None = None,
+                ) -> None:
+                    self.content = content
+                    self._json = json_data or {}
+                    self._status_error = status_error
+
+                def raise_for_status(self) -> None:
+                    if self._status_error is not None:
+                        raise self._status_error
+
+                def json(self) -> dict[str, Any]:
+                    return self._json
+
+            class _FakeAsyncClient:
+                def __init__(self, *args: Any, **kwargs: Any) -> None:
+                    _ = (args, kwargs)
+
+                async def __aenter__(self) -> _FakeAsyncClient:
+                    return self
+
+                async def __aexit__(self, *args: Any) -> None:
+                    _ = args
+
+                async def post(self, url: str, **kwargs: Any) -> _FakeHTTPResponse:
+                    _ = kwargs
+                    if "text-to-speech" in url:
+                        return _FakeHTTPResponse(content=b"ID3" + b"\x00" * 1024)
+                    return _FakeHTTPResponse()
+
+            class _FakeSyncClient:
+                def __init__(self, *args: Any, **kwargs: Any) -> None:
+                    _ = (args, kwargs)
+
+                def __enter__(self) -> _FakeSyncClient:
+                    return self
+
+                def __exit__(self, *args: Any) -> None:
+                    _ = args
+
+                def post(self, url: str, **kwargs: Any) -> _FakeHTTPResponse:
+                    _ = kwargs
+                    if "api.elevenlabs.io" in url:
+                        return _FakeHTTPResponse(status_error=RuntimeError("quota 429"))
+                    return _FakeHTTPResponse(
+                        json_data={"text": "Onde retiro losartana potássica 50 mg?"}
+                    )
+
+            with patch.dict(
+                os.environ,
+                {"ELEVENLABS_API_KEY": "fake-eleven-key", "GROQ_API_KEY": "fake-groq-key"},
+                clear=False,
+            ):
+                with patch("sus_cidadao_ds.voice.audio_engine.httpx.AsyncClient", _FakeAsyncClient):
+                    eleven_engine = VoiceEngine(allow_network_tts=True)
+                    eleven_tts = eleven_engine.synthesize_speech(
+                        "Olá, aqui é a Zelo com voz da ElevenLabs."
+                    )
+                    self.assertEqual(eleven_tts.provider, "elevenlabs")
+                    self.assertEqual(eleven_tts.mime_type, "audio/mpeg")
+                    self.assertTrue(eleven_tts.voice.startswith("elevenlabs:"))
+
+                with patch("sus_cidadao_ds.voice.audio_engine.httpx.Client", _FakeSyncClient):
+                    stt_fallback = VoiceEngine().transcribe_audio(b"RIFF" + b"\x00" * 100)
+                    self.assertEqual(stt_fallback.provider, "groq_whisper")
+                    self.assertIn("losartana", stt_fallback.text.lower())
+
+            class _FailingPrimaryGenerator:
+                def generate(self, user_query: str, grounded_facts: str) -> str:
+                    _ = (user_query, grounded_facts)
+                    raise RuntimeError("Cota gratuita temporária atingida")
+
+            class _FakeGroqAdapter(GroqGeneratorAdapter):
+                def generate(self, user_query: str, grounded_facts: str) -> str:
+                    _ = user_query
+                    return f"Resposta via Groq Free:\n{grounded_facts}"
+
+            chained: list[GeneratorPort] = [
+                _FailingPrimaryGenerator(),
+                _FakeGroqAdapter(api_key="fake-groq"),
+            ]
+            chain_out = FallbackChainGenerator(chained).generate("oi", "fatos oficiais")
+            self.assertIn("Resposta via Groq Free:", chain_out)
 
             sid = "app-voz-helena"
             chat_res = client.post(

@@ -175,7 +175,7 @@ def main(argv: list[str] | None = None) -> int:
     # 12. serve (SPEC-10)
     p_serve = subparsers.add_parser(
         "serve",
-        help="Inicia o servidor FastAPI com API /v1/chat, /v1/voice-turn e UI Web de voz (/voice-demo)",
+        help="Inicia o servidor FastAPI com API /health, /v1/chat, /v1/voice-turn e /v1/tts para o App SUS Digital",
     )
     p_serve.add_argument("--host", type=str, default="127.0.0.1", help="Host de escuta HTTP")
     p_serve.add_argument("--port", type=int, default=8000, help="Porta HTTP")
@@ -210,7 +210,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "serve":
         import uvicorn
 
-        print(f"Iniciando SUS Cidadão API em http://{args.host}:{args.port}/voice-demo")
+        print(
+            f"Iniciando SUS Cidadão API em http://{args.host}:{args.port} "
+            "(abra o App TSX em http://localhost:8081 com 'make prototype-web')"
+        )
         uvicorn.run(
             "sus_cidadao_ds.api.app:app",
             host=args.host,

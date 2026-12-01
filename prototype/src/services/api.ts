@@ -1,14 +1,43 @@
 import { Platform } from 'react-native';
 
+export interface VoiceCatalogItem {
+  id: string;
+  label: string;
+  provider: string;
+  tier: string;
+  language: string;
+  available_now: boolean;
+}
+
 export interface HealthResponse {
   status: string;
   service: string;
   embedding_profile?: Record<string, unknown>;
   chroma_collections?: Record<string, number | string>;
   stt_provider_configured?: string | null;
+  elevenlabs_configured?: boolean;
+  groq_configured?: boolean;
   gemini_configured?: boolean;
+  tts_default_provider?: string;
   tts_voice?: string;
   tts_voices_available?: string[];
+  voice_catalog?: VoiceCatalogItem[];
+}
+
+export interface VoiceProvidersResponse {
+  elevenlabs_configured: boolean;
+  groq_configured: boolean;
+  gemini_configured: boolean;
+  openai_configured: boolean;
+  edge_tts_free_enabled: boolean;
+  stt_provider_configured: string | null;
+  tts_default_provider: string;
+  voice_catalog: VoiceCatalogItem[];
+  chat_providers?: {
+    local_rag_4_agents: boolean;
+    gemini_free: boolean;
+    groq_free: boolean;
+  };
 }
 
 export interface TTSResponse {
@@ -239,6 +268,10 @@ async function requestJson<T>(path: string, init?: RequestInit, baseUrl?: string
 
 export async function checkHealth(baseUrl?: string): Promise<HealthResponse> {
   return requestJson<HealthResponse>('/health', { method: 'GET' }, baseUrl, 5000);
+}
+
+export async function fetchVoiceProviders(baseUrl?: string): Promise<VoiceProvidersResponse> {
+  return requestJson<VoiceProvidersResponse>('/v1/voice/providers', { method: 'GET' }, baseUrl, 5000);
 }
 
 export async function synthesizeSpeech(

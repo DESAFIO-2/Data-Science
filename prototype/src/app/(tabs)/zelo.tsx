@@ -19,8 +19,10 @@ import { Button, IconButton, Image, LinearGradient, Pill, PulseDot } from '@/com
 import { Txt } from '@/components/ui/txt';
 import { ZeloLiveModal } from '@/components/zelo-live-modal';
 import {
+  fetchVoiceProviders,
   sendVoiceTurn,
   type ConversationTurnResponse,
+  type VoiceProvidersResponse,
 } from '@/services/api';
 import { useApp } from '@/state/app-state';
 import { shadow } from '@/theme/shadows';
@@ -95,6 +97,18 @@ function routeLabel(route: string): { label: string; tone: 'success' | 'warning'
   }
 }
 
+function formatTurnVoiceBadge(provider: string, voice: string): string {
+  if (provider === 'disabled') return 'Texto';
+  if (provider === 'elevenlabs') return 'ElevenLabs PT-BR';
+  if (provider === 'edge_tts') {
+    if (voice.includes('Thalita')) return 'Edge Grátis • Thalita';
+    if (voice.includes('Antonio')) return 'Edge Grátis • Antonio';
+    return 'Edge Grátis • Francisca';
+  }
+  if (provider === 'macos_say') return 'macOS Offline • Luciana';
+  return 'Navegador Grátis PT-BR';
+}
+
 function AvatarZelo({ icon = 'spa', bg = 'bg-primary' }: { icon?: string; bg?: string }) {
   return (
     <View className={`mt-0.5 h-8 w-8 items-center justify-center rounded-full ${bg}`} style={shadow.sm}>
@@ -148,6 +162,8 @@ export default function Zelo() {
     setZeloDraftPrompt,
     zeloRespondeVoz,
     setZeloRespondeVoz,
+    zeloVoiceId,
+    setZeloVoiceId,
     apiBaseUrl,
     toast,
   } = useApp();
@@ -161,6 +177,7 @@ export default function Zelo() {
   const [falandoId, setFalandoId] = useState<string | null>(null);
   const [expandedTraceId, setExpandedTraceId] = useState<string | null>(null);
   const [liveOpen, setLiveOpen] = useState(false);
+  const [providersInfo, setProvidersInfo] = useState<VoiceProvidersResponse | null>(null);
 
   // Carteira digital / foto local de receita ou pedido de exame (ADR-0002: zero OCR de caligrafia na nuvem)
   const [scanOpen, setScanOpen] = useState(false);
@@ -182,7 +199,18 @@ export default function Zelo() {
 
   useEffect(() => {
     warmUpPtBrVoices();
-  }, []);
+    let cancelled = false;
+    void fetchVoiceProviders(apiBaseUrl)
+      .then((info) => {
+        if (!cancelled) setProvidersInfo(info);
+      })
+      .catch(() => {
+        // Mantém fallback automático caso a API esteja indisponível no carregamento.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [apiBaseUrl]);
 
   const pararFala = useCallback(() => {
     if (audioRef.current) {
@@ -258,6 +286,7 @@ export default function Zelo() {
             session_id: zeloSessionId,
             days_since_emission: 166,
             synthesize_audio: zeloRespondeVoz,
+            tts_voice: zeloVoiceId,
           },
           apiBaseUrl,
         );
@@ -289,7 +318,7 @@ export default function Zelo() {
         setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 100);
       }
     },
-    [apiBaseUrl, regiaoAdministrativa, reproduzirResposta, setRegiaoAdministrativa, zeloRespondeVoz, zeloSessionId],
+    [apiBaseUrl, regiaoAdministrativa, reproduzirResposta, setRegiaoAdministrativa, zeloRespondeVoz, zeloSessionId, zeloVoiceId],
   );
 
   const enviarTexto = useCallback(
@@ -748,7 +777,7 @@ export default function Zelo() {
           )}
 
           <Txt v="label-sm" w="medium" className="mt-2 text-right text-on-surface-variant">
-            {m.hora} • RAG Híbrido v9 • {p.tts_provider === 'disabled' ? 'Texto' : p.tts_voice}
+            {m.hora} • RAG Híbrido v9 • {formatTurnVoiceBadge(p.tts_provider, p.tts_voice)}
           </Txt>
         </View>
       </View>
@@ -814,7 +843,10 @@ export default function Zelo() {
                     <Txt v="title-md" className="text-primary">
                       Zelo Voz
                     </Txt>
-                    <Pill label="RAG v9" className="bg-primary/10" />
+                    <Pill
+                      label={providersInfo?.elevenlabs_configured ? 'ElevenLabs + RAG' : 'Voz Grátis • RAG'}
+                      className="bg-primary/10"
+                    />
                   </View>
                   <Txt v="body-sm" className="text-on-surface-variant" numberOfLines={1}>
                     Multiagentes SUS-DF • {regiaoAdministrativa.replace(' - DF', '')}
@@ -1080,6 +1112,8 @@ export default function Zelo() {
         sessionId={zeloSessionId}
         regiaoAdministrativa={regiaoAdministrativa}
         apiBaseUrl={apiBaseUrl}
+        selectedVoiceId={zeloVoiceId}
+        onSelectVoice={setZeloVoiceId}
         onToast={toast}
         onTurnComplete={(userText, resp) => {
           if (resp.detected_ra && resp.detected_ra !== 'Distrito Federal (Geral)') {

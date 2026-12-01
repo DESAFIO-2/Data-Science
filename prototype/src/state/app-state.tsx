@@ -69,6 +69,8 @@ type AppState = {
   setZeloDraftPrompt: (prompt: string | null) => void;
   zeloRespondeVoz: boolean;
   setZeloRespondeVoz: (v: boolean) => void;
+  zeloVoiceId: string;
+  setZeloVoiceId: (voiceId: string) => void;
   letrasMaiores: boolean;
   setLetrasMaiores: (v: boolean) => void;
   apiBaseUrl: string;
@@ -108,6 +110,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [zeloSessionId, setZeloSessionId] = useState<string>(() => novoSessionId());
   const [zeloDraftPrompt, setZeloDraftPrompt] = useState<string | null>(null);
   const [zeloRespondeVoz, setZeloRespondeVoz] = useState<boolean>(true);
+  const [zeloVoiceId, setZeloVoiceId] = useState<string>('auto');
   const [letrasMaiores, setLetrasMaiores] = useState<boolean>(false);
   const [apiBaseUrl, setApiBaseUrl] = useState<string>(() => getDefaultApiBaseUrl());
   const [toastMsg, setToastMsg] = useState<{ id: number; texto: string; icone: string } | null>(null);
@@ -257,6 +260,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       setZeloDraftPrompt,
       zeloRespondeVoz,
       setZeloRespondeVoz,
+      zeloVoiceId,
+      setZeloVoiceId,
       letrasMaiores,
       setLetrasMaiores,
       apiBaseUrl,
@@ -278,6 +283,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       resetZeloSession,
       zeloDraftPrompt,
       zeloRespondeVoz,
+      zeloVoiceId,
       letrasMaiores,
       apiBaseUrl,
       toast,

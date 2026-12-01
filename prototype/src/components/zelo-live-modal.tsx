@@ -13,17 +13,49 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/ui/icon';
 import { Button, Pill } from '@/components/ui/primitives';
 import { Txt } from '@/components/ui/txt';
-import { sendVoiceTurn, synthesizeSpeech, type ConversationTurnResponse } from '@/services/api';
+import {
+  fetchVoiceProviders,
+  sendVoiceTurn,
+  synthesizeSpeech,
+  type ConversationTurnResponse,
+  type VoiceProvidersResponse,
+} from '@/services/api';
 import { shadow } from '@/theme/shadows';
 import { colors } from '@/theme/tokens';
 import { abrirRota } from '@/utils/maps';
 import { playNeuralAudioOrFallback, stopBrowserSpeech, warmUpPtBrVoices } from '@/utils/speech';
 
-const NEURAL_VOICES = [
-  { id: 'pt-BR-FranciscaNeural', label: 'Francisca' },
-  { id: 'pt-BR-ThalitaMultilingualNeural', label: 'Thalita' },
-  { id: 'pt-BR-AntonioNeural', label: 'Antonio' },
+const VOICE_OPTIONS = [
+  { id: 'auto', label: 'Auto (Eleven/Grátis)', provider: 'auto' },
+  { id: 'elevenlabs:EXAVITQu4vr4xnSDxMaL', label: 'Sarah • Eleven', provider: 'elevenlabs' },
+  { id: 'elevenlabs:XrExE9yKIg1WjnnlVkGX', label: 'Matilda • Eleven', provider: 'elevenlabs' },
+  { id: 'pt-BR-FranciscaNeural', label: 'Francisca • Grátis', provider: 'edge_tts' },
+  { id: 'pt-BR-ThalitaMultilingualNeural', label: 'Thalita • Grátis', provider: 'edge_tts' },
+  { id: 'pt-BR-AntonioNeural', label: 'Antonio • Grátis', provider: 'edge_tts' },
 ] as const;
+
+function formatVoiceEngineLabel(provider: string | undefined, voiceId: string | undefined): string {
+  const cleanVoice = (voiceId ?? '').trim();
+  const shortName =
+    cleanVoice.includes('EXAVITQu4vr4xnSDxMaL')
+      ? 'Sarah'
+      : cleanVoice.includes('XrExE9yKIg1WjnnlVkGX')
+        ? 'Matilda'
+        : cleanVoice.includes('21m00Tcm4TlvDq8ikWAM')
+          ? 'Rachel'
+          : cleanVoice.includes('Thalita')
+            ? 'Thalita'
+            : cleanVoice.includes('Antonio')
+              ? 'Antonio'
+              : cleanVoice.includes('Francisca')
+                ? 'Francisca'
+                : cleanVoice || 'PT-BR';
+
+  if (provider === 'elevenlabs') return `ElevenLabs Flash v2.5 • ${shortName}`;
+  if (provider === 'edge_tts') return `Edge Neural Grátis • ${shortName}`;
+  if (provider === 'macos_say') return `Offline Grátis • ${shortName}`;
+  return `Voz Navegador Grátis • ${shortName}`;
+}
 
 export type LivePhase = 'listening' | 'thinking' | 'speaking' | 'paused';
 
@@ -54,6 +86,8 @@ type Props = {
   sessionId: string;
   regiaoAdministrativa: string;
   apiBaseUrl: string;
+  selectedVoiceId?: string;
+  onSelectVoice?: (voiceId: string) => void;
   onTurnComplete: (userText: string, resp: ConversationTurnResponse) => void;
   onToast: (msg: string, icon?: string) => void;
 };
@@ -64,6 +98,8 @@ export function ZeloLiveModal({
   sessionId,
   regiaoAdministrativa,
   apiBaseUrl,
+  selectedVoiceId,
+  onSelectVoice,
   onTurnComplete,
   onToast,
 }: Props) {
@@ -74,8 +110,20 @@ export function ZeloLiveModal({
   const [lastUserText, setLastUserText] = useState('');
   const [lastResponse, setLastResponse] = useState<ConversationTurnResponse | null>(null);
   const [liveError, setLiveError] = useState<string | null>(null);
-  const [selectedVoice, setSelectedVoice] = useState<string>(NEURAL_VOICES[0].id);
-  const [voiceEngineLabel, setVoiceEngineLabel] = useState<string>('Voz Neural • Francisca PT-BR');
+  const [internalVoice, setInternalVoice] = useState<string>(VOICE_OPTIONS[0].id);
+  const selectedVoice = selectedVoiceId ?? internalVoice;
+  const setSelectedVoice = useCallback(
+    (voiceId: string) => {
+      if (onSelectVoice) {
+        onSelectVoice(voiceId);
+      } else {
+        setInternalVoice(voiceId);
+      }
+    },
+    [onSelectVoice],
+  );
+  const [providersInfo, setProvidersInfo] = useState<VoiceProvidersResponse | null>(null);
+  const [voiceEngineLabel, setVoiceEngineLabel] = useState<string>('Voz Grátis Automática • PT-BR');
 
   const visibleRef = useRef(visible);
   const phaseRef = useRef<LivePhase>('listening');
@@ -215,7 +263,6 @@ export function ZeloLiveModal({
       stopAudioOutput();
       setPhaseSync('speaking');
       const speechText = resp.spoken_guidance || resp.synthesized_guidance;
-      const voiceMeta = NEURAL_VOICES.find((v) => v.id === (resp.tts_voice || selectedVoiceRef.current));
 
       const finishTurn = () => {
         if (!visibleRef.current || phaseRef.current !== 'speaking') return;
@@ -238,9 +285,9 @@ export function ZeloLiveModal({
         audioElRef: audioRef,
         rate: 1.02,
         onStartNeural: () =>
-          setVoiceEngineLabel(`Voz Neural • ${voiceMeta?.label ?? 'Francisca'} PT-BR`),
+          setVoiceEngineLabel(formatVoiceEngineLabel(resp.tts_provider, resp.tts_voice)),
         onFallbackBrowser: (voiceName) =>
-          setVoiceEngineLabel(voiceName ? `Voz Navegador • ${voiceName}` : 'Voz Navegador PT-BR'),
+          setVoiceEngineLabel(voiceName ? `Voz Navegador Grátis • ${voiceName}` : 'Voz Navegador PT-BR'),
         onEnd: finishTurn,
       });
     },
@@ -469,11 +516,18 @@ export function ZeloLiveModal({
     }
     warmUpPtBrVoices();
     let cancelled = false;
+    void fetchVoiceProviders(apiBaseUrl)
+      .then((info) => {
+        if (!cancelled) setProvidersInfo(info);
+      })
+      .catch(() => {
+        // Segue em modo automático caso /v1/voice/providers não responda.
+      });
+
     const timer = setTimeout(() => {
       if (cancelled || !visibleRef.current) return;
       const welcomeText = 'Oi! Aqui é a Zelo. Pode falar comigo que estou te ouvindo.';
       const voiceId = selectedVoiceRef.current;
-      const voiceMeta = NEURAL_VOICES.find((v) => v.id === voiceId);
 
       const finishWelcome = () => {
         if (!cancelled && visibleRef.current && phaseRef.current === 'speaking') {
@@ -495,9 +549,9 @@ export function ZeloLiveModal({
             audioElRef: audioRef,
             rate: 1.02,
             onStartNeural: () =>
-              setVoiceEngineLabel(`Voz Neural • ${voiceMeta?.label ?? 'Francisca'} PT-BR`),
+              setVoiceEngineLabel(formatVoiceEngineLabel(tts.tts_provider, tts.tts_voice)),
             onFallbackBrowser: (voiceName) =>
-              setVoiceEngineLabel(voiceName ? `Voz Navegador • ${voiceName}` : 'Voz Navegador PT-BR'),
+              setVoiceEngineLabel(voiceName ? `Voz Navegador Grátis • ${voiceName}` : 'Voz Navegador PT-BR'),
             onEnd: finishWelcome,
           });
         })
@@ -508,7 +562,7 @@ export function ZeloLiveModal({
             audioElRef: audioRef,
             rate: 1.02,
             onFallbackBrowser: (voiceName) =>
-              setVoiceEngineLabel(voiceName ? `Voz Navegador • ${voiceName}` : 'Voz Navegador PT-BR'),
+              setVoiceEngineLabel(voiceName ? `Voz Navegador Grátis • ${voiceName}` : 'Voz Navegador PT-BR'),
             onEnd: finishWelcome,
           });
         });
@@ -591,19 +645,33 @@ export function ZeloLiveModal({
           </Pressable>
         </View>
 
-        {/* Seletor de voz neural PT-BR natural */}
-        <View className="flex-row flex-wrap items-center justify-between gap-2 px-5 pb-1">
-          <Txt v="label-sm" className="text-primary-fixed/85">
-            {voiceEngineLabel}
-          </Txt>
-          <View className="flex-row items-center gap-1.5">
-            {NEURAL_VOICES.map((voiceOpt) => {
+        {/* Seletor de voz (ElevenLabs + motores gratuitos PT-BR) */}
+        <View className="gap-1.5 px-5 pb-1">
+          <View className="flex-row flex-wrap items-center justify-between gap-2">
+            <Txt v="label-sm" className="text-primary-fixed/90">
+              {voiceEngineLabel}
+            </Txt>
+            <Txt v="label-sm" className="text-secondary-fixed">
+              {providersInfo?.elevenlabs_configured
+                ? 'ElevenLabs + Fallback Grátis'
+                : providersInfo?.groq_configured || providersInfo?.gemini_configured
+                  ? 'Chat & Voz Grátis (Groq/Gemini + Edge)'
+                  : '100% Grátis • Edge Neural + RAG v9'}
+            </Txt>
+          </View>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="flex-row items-center gap-1.5 py-0.5">
+            {VOICE_OPTIONS.map((voiceOpt) => {
               const active = selectedVoice === voiceOpt.id;
               return (
                 <Pressable
                   key={voiceOpt.id}
                   accessibilityRole="button"
-                  onPress={() => setSelectedVoice(voiceOpt.id)}
+                  onPress={() => {
+                    setSelectedVoice(voiceOpt.id);
+                    if (voiceOpt.provider === 'elevenlabs' && providersInfo && !providersInfo.elevenlabs_configured) {
+                      onToast('Sem ELEVENLABS_API_KEY no .env: usando Edge Neural grátis automaticamente.', 'info');
+                    }
+                  }}
                   className={`rounded-full border px-2.5 py-1 ${
                     active ? 'border-secondary-fixed bg-secondary/40' : 'border-white/20 bg-white/10'
                   }`}>
@@ -613,7 +681,7 @@ export function ZeloLiveModal({
                 </Pressable>
               );
             })}
-          </View>
+          </ScrollView>
         </View>
 
         {/* Área Central com Orbe Pulsante & Cartão Vivo */}

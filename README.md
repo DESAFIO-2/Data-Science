@@ -37,6 +37,8 @@ Todas as especificações formais encontram-se em [`specs/`](specs/):
 - [`SPEC-06-infosaude-live-api.md`](specs/SPEC-06-infosaude-live-api.md): Ingestão periódica da API Power BI InfoSaúde-DF (estoque CEAF em tempo real e mapas/geolocalização).
 - [`SPEC-07-chromadb-vectorstore.md`](specs/SPEC-07-chromadb-vectorstore.md): Indexação vetorial multi-coleção no ChromaDB (`ceaf_live_stock`, `df_pharmacies`, `sus_normative_protocols`) com busca semântica e filtros por metadados.
 - [`SPEC-08-unified-pdf-pipeline.md`](specs/SPEC-08-unified-pdf-pipeline.md): Pipeline unificado de download de PDFs oficiais, conversão JSON->PDF, extração `pypdf` e reavaliação vetorial no ChromaDB.
+- [`SPEC-09-pre-exam-guardrails-rag.md`](specs/SPEC-09-pre-exam-guardrails-rag.md): Guardrails pré-exame, rastreabilidade de preparo SUS-DF e validação híbrida em produção.
+- [`SPEC-10-voice-mode-and-api.md`](specs/SPEC-10-voice-mode-and-api.md): API FastAPI, Modo Voz Zelo (`ElevenLabs` + fallback gratuito `edge-tts` / `Groq` / `Gemini`) e integração com o App Mobile TSX ([`prototype/README.md`](prototype/README.md)).
 
 ### Orquestração com Apache Airflow (`dags/`)
 - [`dags/sus_cidadao_ingestion_rag_dag.py`](dags/sus_cidadao_ingestion_rag_dag.py): Atualiza diariamente os dados do InfoSaúde-DF, regenera os PDFs oficiais e indexa no ChromaDB.
@@ -94,8 +96,31 @@ make run-agents
 # 7. Indexar todas as coleções no ChromaDB (Vectorstore)
 make index-chroma
 
-# 8. Executar suíte de testes SDD (SPEC-00 a SPEC-08 + Airflow DAGs)
+# 8. Executar suíte de testes SDD (SPEC-00 a SPEC-11 + Airflow DAGs)
 make test
+
+# 9. Subir a API FastAPI (RAG + Voz) e o App Mobile TSX (Zelo Voz)
+make serve          # Terminal 1 -> http://127.0.0.1:8000 (/health, /v1/voice/providers, /docs)
+make prototype-web  # Terminal 2 -> http://localhost:8081 (App Mobile SUS Digital)
+```
+
+---
+
+## Modo Voz Zelo (`ElevenLabs` + Provedores Gratuitos)
+
+O atendimento por voz da **Zelo** no App TSX ([`prototype/`](prototype/README.md)) preserva os **4 Agentes LangGraph + RAG** como fonte única dos fatos e utiliza fallback automático entre chaves opcionais e motores 100% gratuitos:
+
+| Camada | Prioridade / Cadeia Automática | Comportamento sem chaves |
+|---|---|---|
+| **Escuta (`STT`)** | Web `SpeechRecognition` PT-BR -> **ElevenLabs Scribe** (`scribe_v2`) -> **Groq Whisper** (`whisper-large-v3-turbo`) -> Gemini Audio -> OpenAI Whisper | Transcrição gratuita nativa no navegador (Chrome/Edge) |
+| **Cérebro (`RAG + LLM`)** | **4 Agentes RAG locais** + humanização opcional via **Gemini Free** (`gemini-2.5-flash`) -> **Groq Free** (`llama-3.3-70b-versatile`) com trava `validar_saida` | Resposta determinística local 100% gratuita e auditada |
+| **Fala (`TTS PT-BR`)** | **ElevenLabs** (`eleven_flash_v2_5`: `Sarah`, `Matilda`, `Rachel`) -> **Edge TTS grátis** (`Francisca`, `Thalita`, `Antonio`) -> macOS `say` -> Web Speech API | Voz neural PT-BR gratuita via `edge-tts` / navegador |
+
+### Configuração opcional de chaves (`.env`)
+
+```bash
+cp .env.example .env
+# Preencha ELEVENLABS_API_KEY, GROQ_API_KEY e/ou GEMINI_API_KEY (o arquivo .env é ignorado pelo Git)
 ```
 
 ### Consultas via CLI (Compatível com Engenharia de Dados)

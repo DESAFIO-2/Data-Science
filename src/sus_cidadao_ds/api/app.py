@@ -12,14 +12,15 @@ from typing import Annotated, Any
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 from sus_cidadao_ds.agents.langgraph_orchestrator import LangGraphMultiAgentOrchestrator
 from sus_cidadao_ds.agents.ports import (
     DeterministicCitizenGenerator,
+    FallbackChainGenerator,
     GeminiGeneratorAdapter,
     GeneratorPort,
+    GroqGeneratorAdapter,
 )
 from sus_cidadao_ds.core.config import ProjectPaths
 from sus_cidadao_ds.guardrails.security import validar_saida
@@ -178,13 +179,36 @@ def _load_env_file_if_present(env_path: Path) -> None:
 
 
 def _build_default_generator() -> GeneratorPort:
-    """Ativa humanização auditada via Gemini se GEMINI_API_KEY estiver configurada."""
+    """Ativa humanização auditada via LLMs gratuitos (Gemini Free / Groq Free) quando configurados."""
+    adapters: list[GeneratorPort] = []
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not gemini_key:
+    if gemini_key:
+        gemini_model = os.environ.get("SUS_CIDADAO_GEMINI_MODEL", "gemini-2.5-flash").strip()
+        adapters.append(
+            GeminiGeneratorAdapter(
+                api_key=gemini_key,
+                model=gemini_model or "gemini-2.5-flash",
+            )
+        )
+
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    if groq_key:
+        groq_model = (
+            os.environ.get("SUS_CIDADAO_GROQ_MODEL", "").strip()
+            or "llama-3.3-70b-versatile"
+        )
+        adapters.append(
+            GroqGeneratorAdapter(
+                api_key=groq_key,
+                model=groq_model,
+            )
+        )
+
+    if not adapters:
         return DeterministicCitizenGenerator()
+
     os.environ.setdefault("SUS_CIDADAO_VOICE_LLM", "1")
-    model = os.environ.get("SUS_CIDADAO_GEMINI_MODEL", "gemini-2.5-flash").strip()
-    return GeminiGeneratorAdapter(api_key=gemini_key, model=model or "gemini-2.5-flash")
+    return adapters[0] if len(adapters) == 1 else FallbackChainGenerator(adapters)
 
 
 def _load_default_orchestrator(paths: ProjectPaths) -> LangGraphMultiAgentOrchestrator:
@@ -222,7 +246,6 @@ def create_app(
     resolved_paths = paths or ProjectPaths.from_root()
     orch = orchestrator or _load_default_orchestrator(resolved_paths)
     voice = voice_engine or VoiceEngine()
-    ui_html_path = Path(__file__).resolve().parent / "voice_ui.html"
 
     application = FastAPI(
         title="SUS Cidadão (NavegaSUS) API",
@@ -317,6 +340,7 @@ def create_app(
             except Exception:
                 chroma_stats = {"status": "unavailable"}
 
+        caps = voice.voice_capabilities()
         return {
             "status": "ok",
             "service": "sus-cidadao-navegasus-api",
@@ -330,9 +354,45 @@ def create_app(
             "embedding_profile": PortugueseClinicalEmbeddingFunction().get_config(),
             "chroma_collections": chroma_stats,
             "stt_provider_configured": voice.stt_provider_configured(),
-            "gemini_configured": bool(os.environ.get("GEMINI_API_KEY", "").strip()),
+            "elevenlabs_configured": caps["elevenlabs_configured"],
+            "groq_configured": caps["groq_configured"],
+            "gemini_configured": caps["gemini_configured"],
+            "tts_default_provider": caps["tts_default_provider"],
             "tts_voice": voice.tts_voice,
             "tts_voices_available": list(VoiceEngine.AVAILABLE_PT_BR_VOICES),
+            "voice_catalog": caps["voice_catalog"],
+        }
+
+    @application.get("/v1/voice/providers")
+    def voice_providers() -> dict[str, Any]:
+        """Lista os provedores de voz (ElevenLabs + Edge Grátis) e LLMs gratuitos ativos."""
+        caps = voice.voice_capabilities()
+        return {
+            **caps,
+            "chat_providers": {
+                "local_rag_4_agents": True,
+                "gemini_free": caps["gemini_configured"],
+                "groq_free": caps["groq_configured"],
+            },
+        }
+
+    @application.get("/")
+    def api_root() -> dict[str, Any]:
+        """Descoberta da API FastAPI para o App Mobile SUS Digital (TSX em :8081)."""
+        return {
+            "status": "ok",
+            "service": "sus-cidadao-navegasus-api",
+            "prototype_app_url": "http://localhost:8081",
+            "endpoints": [
+                "/health",
+                "/v1/voice/providers",
+                "/v1/tts",
+                "/v1/chat",
+                "/v1/voice-turn",
+                "/api/v1/prescriptions/audit",
+                "/v1/pharmacies/nearby",
+                "/v1/ceaf-stock",
+            ],
         }
 
     @application.post("/v1/tts", response_model=TTSResponse)
@@ -349,14 +409,6 @@ def create_app(
             tts_voice=tts_res.voice,
             tts_fallback_reason=tts_res.fallback_reason,
         )
-
-    @application.get("/", response_class=HTMLResponse)
-    @application.get("/voice-demo", response_class=HTMLResponse)
-    def voice_demo() -> HTMLResponse:
-        """Serve o protótipo Web interativo com microfone PT-BR em tempo real."""
-        if not ui_html_path.exists():
-            raise HTTPException(status_code=404, detail="Interface voice_ui.html não encontrada.")
-        return HTMLResponse(content=ui_html_path.read_text(encoding="utf-8"))
 
     @application.post("/v1/chat", response_model=ConversationTurnResponse)
     async def chat_turn(payload: ChatRequest) -> ConversationTurnResponse:

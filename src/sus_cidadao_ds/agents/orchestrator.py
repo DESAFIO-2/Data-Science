@@ -774,14 +774,9 @@ class MultiAgentOrchestrator:
     def _maybe_polish_voice_with_gemini(
         self, fallback_speech: str, grounded_facts: str
     ) -> str:
-        """Opcionalmente humaniza spoken_guidance via Gemini Flash sem inventar fatos."""
+        """Opcionalmente humaniza spoken_guidance via Gemini Free ou Groq Free sem inventar fatos."""
         if os.environ.get("SUS_CIDADAO_VOICE_LLM", "0") != "1":
             return fallback_speech
-        api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-        if not api_key:
-            return fallback_speech
-        model = os.environ.get("SUS_CIDADAO_VOICE_MODEL", "gemini-2.5-flash")
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
         prompt = (
             "Você é a voz acolhedora do aplicativo SUS Cidadão (Distrito Federal). "
             "Reescreva em até 4 frases curtas e naturais em português brasileiro falado "
@@ -790,31 +785,73 @@ class MultiAgentOrchestrator:
             f"FATOS AUDITADOS:\n{grounded_facts}\n\n"
             f"RASCUNHO:\n{fallback_speech}"
         )
-        payload = json.dumps(
-            {
-                "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.2, "maxOutputTokens": 260},
-            }
-        ).encode("utf-8")
-        req = urllib.request.Request(
-            url,
-            data=payload,
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=8) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            text = (
-                data.get("candidates", [{}])[0]
-                .get("content", {})
-                .get("parts", [{}])[0]
-                .get("text", "")
-                .strip()
+
+        gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+        if gemini_key:
+            model = os.environ.get("SUS_CIDADAO_VOICE_MODEL", "gemini-2.5-flash")
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={gemini_key}"
+            payload = json.dumps(
+                {
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {"temperature": 0.2, "maxOutputTokens": 260},
+                }
+            ).encode("utf-8")
+            req = urllib.request.Request(
+                url,
+                data=payload,
+                headers={"Content-Type": "application/json"},
+                method="POST",
             )
-            return self._clean_for_speech(text) if text else fallback_speech
-        except (urllib.error.URLError, TimeoutError, ValueError, KeyError, IndexError):
-            return fallback_speech
+            try:
+                with urllib.request.urlopen(req, timeout=8) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                text = (
+                    data.get("candidates", [{}])[0]
+                    .get("content", {})
+                    .get("parts", [{}])[0]
+                    .get("text", "")
+                    .strip()
+                )
+                if text:
+                    return self._clean_for_speech(text)
+            except (urllib.error.URLError, TimeoutError, ValueError, KeyError, IndexError):
+                pass
+
+        groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+        if groq_key:
+            groq_model = (
+                os.environ.get("SUS_CIDADAO_GROQ_MODEL", "").strip()
+                or "llama-3.3-70b-versatile"
+            )
+            groq_payload = json.dumps(
+                {
+                    "model": groq_model,
+                    "messages": [{"role": "user", "content": prompt}],
+                    "temperature": 0.2,
+                    "max_tokens": 260,
+                }
+            ).encode("utf-8")
+            groq_req = urllib.request.Request(
+                "https://api.groq.com/openai/v1/chat/completions",
+                data=groq_payload,
+                headers={
+                    "Content-Type": "application/json",
+                    "Authorization": f"Bearer {groq_key}",
+                },
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(groq_req, timeout=8) as resp:
+                    g_data = json.loads(resp.read().decode("utf-8"))
+                g_text = str(
+                    g_data.get("choices", [{}])[0].get("message", {}).get("content", "")
+                ).strip()
+                if g_text:
+                    return self._clean_for_speech(g_text)
+            except (urllib.error.URLError, TimeoutError, ValueError, KeyError, IndexError):
+                pass
+
+        return fallback_speech
 
     def _build_spoken_and_followups(
         self,
